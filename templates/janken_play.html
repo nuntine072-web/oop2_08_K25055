@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>じゃんけん結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
+</head>
+<body>
+  <main>
+    <h1>じゃんけん結果</h1>
+
+    {% if is_win %}
+      <h2 style="color: red;">{{ result_message }}</h2>
+    {% else %}
+      <h2>{{ result_message }}</h2>
+    {% endif %}
+
+    <section>
+      <figure>
+        {% if hand == "rock" %}
+          <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="120">
+          <figcaption>{{ name }}（グー）</figcaption>
+        {% elif hand == "scissor" %}
+          <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="120">
+          <figcaption>{{ name }}（チョキ）</figcaption>
+        {% elif hand == "paper" %}
+          <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="120">
+          <figcaption>{{ name }}（パー）</figcaption>
+        {% else %}
+          <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="未選択" width="120">
+          <figcaption>{{ name }}（未選択）</figcaption>
+        {% endif %}
+      </figure>
+
+      <figure>
+        {% if cpu == "rock" %}
+          <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="120">
+          <figcaption>CPU（グー）</figcaption>
+        {% elif cpu == "scissor" %}
+          <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="120">
+          <figcaption>CPU（チョキ）</figcaption>
+        {% else %}
+          <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="120">
+          <figcaption>CPU（パー）</figcaption>
+        {% endif %}
+      </figure>
+    </section>
+
+    <button type="button" id="back_btn">戻る</button>
+  </main>
+
+  <script>
+    document.getElementById("back_btn").addEventListener("click", () => {
+      history.back();
+    });
+  </script>
+</body>
+</html>
