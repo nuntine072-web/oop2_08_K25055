@@ -1,7 +1,17 @@
-from flask import Flask, request, render_template
+from datetime import datetime
 import random  # ランダムデータ作成のためのライブラリ
+from flask import Flask, request, render_template
 
 app = Flask(__name__)
+
+URANAI_TABLE = [5, 1, 3, 2, 4]
+URANAI_MESSAGES = {
+    1: "今日は慎重に行動すると良さそうです。無理せず基礎を固めましょう。",
+    2: "小さなチャンスが隠れています。周りの声や変化によく目を向けてみてください。",
+    3: "まずまずの運気です。自分のペースを守れば着実に進めそうです。",
+    4: "好調な流れが来ています。気になっていることに挑戦してみるのもおすすめです。",
+    5: "大吉レベルの高い運気です！思い切った行動が良い結果につながりそうです。",
+}
 
 
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
@@ -82,6 +92,54 @@ def janken_play():
         hand=hand,
         cpu=cpu,
         is_win=is_win,
+    )
+
+
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    birthday_str = (request.form.get("birthday") or "").strip()
+    name = (request.form.get("name") or "").strip()
+
+    if not birthday_str or not name:
+        return render_template(
+            'uranai_play.html',
+            name=name or "未入力",
+            birthday=birthday_str or "未入力",
+            rank=1,
+            message="入力不備で占えませんでした",
+        )
+
+    try:
+        birth_date = datetime.strptime(birthday_str, "%Y-%m-%d")
+    except ValueError:
+        return render_template(
+            'uranai_play.html',
+            name=name,
+            birthday=birthday_str,
+            rank=1,
+            message="入力不備で占えませんでした",
+        )
+
+    today_int = int(datetime.now().strftime("%Y%m%d"))
+    birth_int = int(birth_date.strftime("%Y%m%d"))
+    diff_abs = abs(today_int - birth_int)
+    score = diff_abs * len(name)
+    rank = URANAI_TABLE[score % 5]
+    message = URANAI_MESSAGES[rank]
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday_str,
+        rank=rank,
+        message=message,
     )
 
 
