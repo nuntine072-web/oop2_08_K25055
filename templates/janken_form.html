@@ -13,17 +13,22 @@
       <p class="name_input">
         <label for="your_name">名前: </label>
         <input type="text" id="your_name" name="name">
+        <input type="checkbox" id="is_settai" name="is_settai" value="on">
+        <label for="is_settai">接待モード</label>
       </p>
       <fieldset id="janken_hand">
         <input type="radio" id="hand_rock" value="rock" name="hand">
-        <label for="hand_rock"><img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150"></label>
+        <label for="hand_rock"><img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="120"></label>
+
         <input type="radio" id="hand_scissor" value="scissor" name="hand">
-        <label for="hand_scissor"><img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150"></label>
+        <label for="hand_scissor"><img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="120"></label>
+
         <input type="radio" id="hand_paper" value="paper" name="hand">
-        <label for="hand_paper"><img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150"></label>
+        <label for="hand_paper"><img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="120"></label>
       </fieldset>
       <button type="submit">じゃんけん</button>
     </form>
   </main>
 </body>
 </html>
+```[cite: 4, 9, 10]
