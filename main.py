@@ -47,6 +47,8 @@ def janken_play():
         elif hand == "paper":
             cpu = "rock"
 
+    is_win = False
+
     # じゃんけん処理
     if hand is None:
         result_message = "後出しはダメです。"
@@ -56,16 +58,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
 
@@ -76,10 +81,10 @@ def janken_play():
         name=name,
         hand=hand,
         cpu=cpu,
+        is_win=is_win,
     )
 
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
-```[cite: 3, 4, 13]
